@@ -59,9 +59,13 @@ corpus (`document`, the default).
 | Characters per string | 500 | 413 |
 | Empty or blank string | | 422 |
 
-The default model reads only the first 128 tokens and drops the rest. The
-500-character limit sits close to that window, so long text gets a 413 instead
-of being cut silently. Text with digits can still be cut inside the limit:
+The service checks characters, the model counts tokens, and the two limits
+differ:
+
+- over 500 characters: the service returns 413;
+- over 128 tokens: the model silently drops the rest, even under 500 characters.
+
+How much Russian text fits in 128 tokens:
 
 | Russian text | Fits in 128 tokens |
 |---|---|
